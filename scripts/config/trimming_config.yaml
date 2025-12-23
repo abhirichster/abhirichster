@@ -1,0 +1,109 @@
+# Read Trimming and Filtering Configuration
+# Supports Trimmomatic and fastp
+
+# Input Configuration
+# -------------------
+input_dir: "data/raw_fastq"
+output_dir: "results/trimmed"
+
+# Read type: PE (paired-end) or SE (single-end)
+read_type: "PE"
+
+# File naming pattern
+# For PE: Use {sample} placeholder, script will find _R1 and _R2
+# Example: "{sample}_R1.fastq.gz" and "{sample}_R2.fastq.gz"
+file_pattern_r1: "_R1.fastq.gz"
+file_pattern_r2: "_R2.fastq.gz"
+file_pattern_se: ".fastq.gz"
+
+# Tool Selection
+# --------------
+# Options: "trimmomatic", "fastp"
+tool: "fastp"
+
+# Trimmomatic Parameters
+# ----------------------
+trimmomatic:
+  # Path to adapter file (use "auto" to use built-in adapters)
+  adapter_file: "auto"  # Will use TruSeq3-PE.fa or TruSeq3-SE.fa
+  
+  # Adapter clipping parameters (ILLUMINACLIP)
+  seed_mismatches: 2
+  palindrome_clip_threshold: 30
+  simple_clip_threshold: 10
+  
+  # Quality trimming
+  leading: 3          # Cut bases off start if below quality threshold
+  trailing: 3         # Cut bases off end if below quality threshold
+  
+  # Sliding window trimming
+  window_size: 4
+  window_quality: 20
+  
+  # Minimum length
+  minlen: 36
+  
+  # Number of threads
+  threads: 8
+  
+  # Additional options
+  phred_score: 33     # Phred quality score encoding
+
+# fastp Parameters
+# ----------------
+fastp:
+  # Quality filtering
+  qualified_quality_phred: 20
+  unqualified_percent_limit: 40
+  n_base_limit: 5
+  
+  # Length filtering
+  length_required: 36
+  
+  # Adapter trimming (auto-detection by default)
+  detect_adapter_for_pe: true
+  adapter_sequence: ""          # Leave empty for auto-detection
+  adapter_sequence_r2: ""       # Leave empty for auto-detection
+  
+  # Quality trimming
+  cut_front: false
+  cut_tail: true
+  cut_window_size: 4
+  cut_mean_quality: 20
+  
+  # Poly-X trimming (useful for Illumina NextSeq/NovaSeq)
+  trim_poly_g: true
+  poly_g_min_len: 10
+  trim_poly_x: false
+  
+  # Complexity filtering
+  low_complexity_filter: false
+  complexity_threshold: 30
+  
+  # Deduplication (usually not recommended for RNA-seq)
+  deduplication: false
+  
+  # Number of threads
+  threads: 8
+  
+  # Output options
+  html_report: true
+  json_report: true
+  
+  # Compression level (1-9, higher = better compression but slower)
+  compression: 6
+
+# General Options
+# ---------------
+# Keep unpaired reads (Trimmomatic only)
+keep_unpaired: false
+
+# Remove intermediate files
+cleanup_temp: true
+
+# Logging
+verbose: true
+save_logs: true
+
+# Quality control after trimming
+run_fastqc_after: true

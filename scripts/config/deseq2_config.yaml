@@ -1,0 +1,103 @@
+# DESeq2 Differential Expression Analysis Configuration
+# This file controls all parameters for the DESeq2 analysis pipeline
+
+# Input Files
+# -----------
+# Path to count matrix file (CSV or TSV format)
+# Rows = genes, Columns = samples
+# First column should contain gene identifiers
+input_counts_file: "data/counts_matrix.csv"
+
+# Path to sample metadata file (CSV or TSV format)
+# Rows = samples, Columns = sample attributes
+# Must contain a column matching the design formula factor(s)
+# Row names must match column names in count matrix
+input_metadata_file: "data/sample_metadata.csv"
+
+# Design Formula
+# --------------
+# Statistical model formula for differential expression
+# Use R formula syntax: "~ condition" or "~ batch + condition"
+# The last term is typically the main condition of interest
+design_formula: "~ condition"
+
+# Filtering Parameters
+# --------------------
+# Minimum total count threshold across all samples
+# Genes with rowSums < min_count_filter will be removed before analysis
+# Recommended: 10 for standard RNA-seq, adjust based on sequencing depth
+min_count_filter: 10
+
+# Statistical Thresholds
+# ----------------------
+# Adjusted p-value cutoff for significance (FDR threshold)
+# Recommended: 0.05 (5% false discovery rate)
+padj_cutoff: 0.05
+
+# Log2 fold change threshold for biological significance
+# Genes must have |log2FoldChange| >= log2fc_cutoff to be considered significant
+# Recommended: 1 (equivalent to 2-fold change)
+log2fc_cutoff: 1
+
+# Contrast Definition
+# -------------------
+# Specifies which comparison to make
+# Format: [factor_name, numerator_level, denominator_level]
+# Example: [condition, treated, control] compares treated vs control
+# Result interpretation: positive log2FC = higher in treated
+contrast:
+  - condition
+  - treated
+  - control
+
+# Alternative contrast formats (uncomment to use):
+# For more complex designs, you can specify contrast as a list of coefficients
+# contrast_coefficients: [0, 1, -1]  # For custom coefficient contrasts
+
+# Output Configuration
+# --------------------
+# Directory where all results will be saved
+# Will be created if it doesn't exist
+output_dir: "results/deseq2"
+
+# Prefix for all output files
+# Useful for running multiple analyses with different parameters
+output_prefix: "DE_analysis"
+
+# Additional DESeq2 Parameters
+# -----------------------------
+# FDR adjustment method (default: BH = Benjamini-Hochberg)
+# Options: BH, bonferroni, holm, hochberg, hommel, BY, fdr, none
+fdr_method: "BH"
+
+# Independent filtering (automatic outlier detection)
+# Set to TRUE to enable, FALSE to disable
+independent_filtering: true
+
+# Cook's distance filtering (outlier removal)
+# Set to TRUE to enable, FALSE to disable
+cooks_cutoff: true
+
+# Shrinkage estimator for log2 fold changes
+# Options: "apeglm", "ashr", "normal", "none"
+# Recommended: "apeglm" for more accurate LFC estimates
+shrinkage_type: "apeglm"
+
+# Alpha level for results function (for independent filtering optimization)
+# Should match padj_cutoff in most cases
+alpha: 0.05
+
+# Parallel Processing
+# -------------------
+# Number of cores to use for analysis
+# Set to 1 to disable parallel processing
+# Set to -1 to use all available cores
+n_cores: 4
+
+# Logging
+# -------
+# Enable verbose logging
+verbose: true
+
+# Save intermediate objects
+save_intermediate: true

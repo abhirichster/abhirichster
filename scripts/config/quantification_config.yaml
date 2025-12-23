@@ -1,0 +1,171 @@
+# Read Quantification Configuration
+# Supports featureCounts and Salmon
+
+# Input Configuration
+# -------------------
+# For featureCounts (BAM files)
+bam_dir: "results/aligned"
+bam_pattern: "*.bam"
+
+# For Salmon (FASTQ files)
+fastq_dir: "results/trimmed"
+fastq_pattern_r1: "_R1_trimmed.fastq.gz"
+fastq_pattern_r2: "_R2_trimmed.fastq.gz"
+
+# Output Configuration
+# --------------------
+output_dir: "results/quantification"
+
+# Tool Selection
+# --------------
+# Options: "featurecounts", "salmon"
+tool: "featurecounts"
+
+# Reference Files
+# ---------------
+# Gene annotation file (GTF/GFF format)
+annotation_file: "reference/annotations.gtf"
+
+# Transcriptome FASTA (for Salmon)
+transcriptome_fasta: "reference/transcriptome.fa"
+
+# Salmon index directory
+salmon_index_dir: "reference/salmon_index"
+
+# featureCounts Parameters
+# -------------------------
+featurecounts:
+  # Feature type to count (from GTF column 3)
+  feature_type: "exon"
+  
+  # Attribute type for grouping (from GTF column 9)
+  # Options: "gene_id", "transcript_id", "gene_name"
+  attribute_type: "gene_id"
+  
+  # Counting mode
+  # -O: Allow multi-overlapping features
+  # -M: Count multi-mapping reads
+  allow_multiOverlap: false
+  count_multiMapping: false
+  
+  # Fraction of overlapping bases required for assignment
+  min_overlap: 1
+  
+  # Fragment counting (for paired-end reads)
+  count_fragments: true        # Count fragments instead of reads (PE only)
+  check_fragment_length: false
+  min_fragment_length: 50
+  max_fragment_length: 600
+  
+  # Strandedness
+  # 0: unstranded
+  # 1: stranded (forward)
+  # 2: stranded (reverse)
+  strandedness: 0
+  
+  # Read filtering
+  min_mapping_quality: 10
+  count_chimeric: false        # Count chimeric fragments
+  
+  # Read assignment
+  # Options: "all", "primary"
+  assignment_type: "all"
+  
+  # Output options
+  output_format: "tsv"         # Options: "tsv", "counts_only"
+  report_read_assignment: true # Generate detailed assignment report
+  
+  # Performance
+  threads: 8
+  
+  # Additional parameters
+  count_by_read_group: false
+  long_reads: false            # Set true for long-read data (PacBio, Nanopore)
+
+# Salmon Parameters
+# -----------------
+salmon:
+  # Index parameters (for building index)
+  index:
+    kmer_length: 31
+    gencode: false             # Set true for GENCODE transcriptomes
+    
+  # Quantification parameters
+  quant:
+    # Library type (auto-detection recommended)
+    # Format: <STRANDEDNESS><ORIENTATION><FRAGMENT>
+    # Examples: "A" (auto), "ISF" (inward, stranded-forward, fragments),
+    #           "ISR" (inward, stranded-reverse, fragments)
+    library_type: "A"
+    
+    # Validation mapping (improves accuracy, slightly slower)
+    validate_mappings: true
+    
+    # GC bias correction
+    gc_bias: false
+    
+    # Sequence-specific bias correction
+    seq_bias: false
+    
+    # Fragment length distribution (for SE reads)
+    fld_mean: 250              # Mean fragment length
+    fld_sd: 25                 # Standard deviation
+    
+    # Selective alignment (more accurate than quasi-mapping)
+    # Requires decoy-aware transcriptome index
+    selective_alignment: false
+    
+    # Gene-level quantification (requires gene-transcript mapping)
+    gene_map: ""               # Path to transcript-to-gene mapping file
+    
+    # Bias correction
+    use_vbopt: true            # Use variational Bayesian EM
+    num_bootstraps: 0          # Number of bootstrap samples (0 = disabled)
+    
+    # Incompatible priors (for modeling fragment GC bias)
+    incompatPrior: 0.0
+    
+    # Range factorization bins
+    range_factorization_bins: 4
+    
+    # Performance
+    threads: 8
+    
+    # Output options
+    write_unmapped_names: false
+    write_mappings: false      # Save SAM file of mappings
+
+# Count Matrix Generation
+# ------------------------
+# Combine individual sample counts into a single matrix
+create_count_matrix: true
+
+# Output count matrix file
+count_matrix_file: "gene_counts_matrix.csv"
+
+# Include additional columns in count matrix
+include_gene_length: true
+include_gene_name: true
+
+# Normalization
+# -------------
+# Calculate TPM (Transcripts Per Million)
+calculate_tpm: true
+
+# Calculate FPKM (Fragments Per Kilobase Million)
+calculate_fpkm: true
+
+# General Options
+# ---------------
+# Create index if it doesn't exist (Salmon only)
+auto_create_index: true
+
+# Read type: PE (paired-end) or SE (single-end)
+read_type: "PE"
+
+# Logging
+verbose: true
+save_logs: true
+
+# Generate summary report
+generate_summary: true
