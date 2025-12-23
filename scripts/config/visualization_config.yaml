@@ -1,0 +1,332 @@
+# Visualization Configuration
+# Generate publication-ready plots for RNA-seq analysis
+
+# Input Configuration
+# -------------------
+# Path to DESeq2 results file
+deseq_results_file: "results/deseq2/DE_analysis_results.csv"
+
+# Path to DESeqDataSet RDS object
+deseq_object_file: "results/deseq2/DE_analysis_deseq_object.rds"
+
+# Path to sample metadata (optional, if not included in DESeq object)
+sample_metadata_file: ""
+
+# Output Configuration
+# --------------------
+output_dir: "results/figures"
+output_prefix: "rnaseq"
+
+# Plot Format
+# -----------
+# Output format(s): "pdf", "png", "svg", "tiff"
+# Can specify multiple formats as a list
+plot_formats:
+  - "pdf"
+  - "png"
+
+# Plot dimensions (inches)
+default_width: 8
+default_height: 6
+
+# Resolution for raster formats (PNG, TIFF)
+dpi: 300
+
+# Significance Thresholds
+# ------------------------
+padj_cutoff: 0.05
+log2fc_cutoff: 1
+
+# Color Schemes
+# -------------
+color_schemes:
+  # Color palette for groups/conditions
+  group_colors: "Set1"        # Options: Set1, Set2, Set3, Dark2, Paired, etc.
+  
+  # Heatmap colors
+  heatmap_colors: "RdBu"      # Options: RdBu, RdYlBu, viridis, magma, plasma
+  
+  # Volcano plot colors
+  volcano_colors:
+    significant_up: "#E41A1C"      # Red
+    significant_down: "#377EB8"    # Blue
+    not_significant: "#999999"     # Gray
+  
+  # MA plot colors
+  ma_colors:
+    significant: "#E41A1C"         # Red
+    not_significant: "#999999"     # Gray
+
+# PCA Plot
+# --------
+pca:
+  enabled: true
+  
+  # Transformation method
+  # Options: "vst" (variance stabilizing), "rlog" (regularized log)
+  transformation: "vst"
+  
+  # Color by variable (column name from metadata)
+  color_by: "condition"
+  
+  # Shape by variable (optional)
+  shape_by: ""
+  
+  # Principal components to plot
+  pc_x: 1
+  pc_y: 2
+  
+  # Show sample labels
+  show_labels: true
+  
+  # Point size
+  point_size: 4
+  
+  # Add confidence ellipses
+  add_ellipse: true
+  ellipse_confidence: 0.95
+  
+  # Custom dimensions
+  width: 8
+  height: 6
+
+# Sample Distance Heatmap
+# ------------------------
+sample_heatmap:
+  enabled: true
+  
+  # Distance metric
+  # Options: "euclidean", "correlation"
+  distance_metric: "euclidean"
+  
+  # Clustering method
+  # Options: "complete", "average", "single", "ward.D2"
+  clustering_method: "complete"
+  
+  # Show sample names
+  show_labels: true
+  
+  # Annotation columns (from metadata)
+  annotation_columns:
+    - "condition"
+  
+  # Custom dimensions
+  width: 10
+  height: 8
+
+# Volcano Plot
+# ------------
+volcano:
+  enabled: true
+  
+  # Label significant genes
+  label_genes: true
+  
+  # Number of top genes to label
+  top_genes: 20
+  
+  # Label specific genes (list of gene IDs)
+  specific_genes: []
+  
+  # Point size
+  point_size: 2
+  
+  # Point transparency
+  alpha: 0.6
+  
+  # Add threshold lines
+  add_threshold_lines: true
+  
+  # Title
+  title: "Volcano Plot"
+  
+  # Custom dimensions
+  width: 10
+  height: 8
+
+# MA Plot
+# -------
+ma_plot:
+  enabled: true
+  
+  # Label top genes
+  label_genes: true
+  top_genes: 10
+  
+  # Point size
+  point_size: 1
+  
+  # Point transparency
+  alpha: 0.5
+  
+  # Lowess smoothing
+  add_smoothing: true
+  
+  # Title
+  title: "MA Plot"
+  
+  # Custom dimensions
+  width: 8
+  height: 6
+
+# Heatmap of Top DEGs
+# -------------------
+deg_heatmap:
+  enabled: true
+  
+  # Number of top genes to show
+  top_n: 50
+  
+  # Selection method
+  # Options: "padj" (by adjusted p-value), "log2fc" (by absolute log2FC)
+  selection_method: "padj"
+  
+  # Clustering
+  cluster_rows: true
+  cluster_cols: true
+  
+  # Show gene names
+  show_gene_names: true
+  
+  # Scaling
+  # Options: "row" (z-score by gene), "column", "none"
+  scale: "row"
+  
+  # Annotation columns (from metadata)
+  annotation_columns:
+    - "condition"
+  
+  # Custom dimensions
+  width: 10
+  height: 12
+
+# Expression Boxplots
+# -------------------
+expression_boxplot:
+  enabled: true
+  
+  # Genes to plot (list of gene IDs)
+  # If empty, will plot top N significant genes
+  genes: []
+  
+  # Number of top genes to plot (if genes list is empty)
+  top_n: 12
+  
+  # Arrange plots in grid
+  ncol: 3
+  nrow: 4
+  
+  # Transformation for counts
+  # Options: "vst", "rlog", "log2", "normalized"
+  transformation: "normalized"
+  
+  # Add points
+  add_points: true
+  
+  # Group by variable
+  group_by: "condition"
+  
+  # Custom dimensions (for entire grid)
+  width: 12
+  height: 10
+
+# Count Distribution Plots
+# -------------------------
+count_distribution:
+  enabled: true
+  
+  # Plot types
+  plot_types:
+    - "density"      # Density plot of log-transformed counts
+    - "boxplot"      # Boxplot of log-transformed counts per sample
+  
+  # Transformation
+  transformation: "log2"
+  
+  # Custom dimensions
+  width: 10
+  height: 6
+
+# Dispersion Plot
+# ---------------
+dispersion_plot:
+  enabled: true
+  
+  # Custom dimensions
+  width: 8
+  height: 6
+
+# Gene-wise P-value Histogram
+# ----------------------------
+pvalue_histogram:
+  enabled: true
+  
+  # Number of bins
+  bins: 50
+  
+  # Custom dimensions
+  width: 8
+  height: 6
+
+# Top Genes Table Plot
+# ---------------------
+top_genes_table:
+  enabled: true
+  
+  # Number of top genes
+  top_n: 20
+  
+  # Columns to include
+  columns:
+    - "gene_id"
+    - "log2FoldChange"
+    - "padj"
+    - "baseMean"
+  
+  # Round numeric values
+  round_digits: 3
+  
+  # Custom dimensions
+  width: 12
+  height: 8
+
+# Gene Ontology Enrichment Plot
+# ------------------------------
+# Note: Requires enrichment results from functional_enrichment.R
+go_enrichment_plot:
+  enabled: false
+  
+  # Path to enrichment results RDS file
+  enrichment_file: "results/enrichment/enrichment_go_results.rds"
+  
+  # Number of terms to show
+  top_n: 15
+  
+  # Plot type
+  # Options: "dotplot", "barplot"
+  plot_type: "dotplot"
+  
+  # Custom dimensions
+  width: 10
+  height: 8
+
+# Session Info
+# ------------
+# Include R session info in output
+save_session_info: true
+
+# General Options
+# ---------------
+# Theme
+# Options: "classic", "minimal", "bw", "light", "dark"
+ggplot_theme: "classic"
+
+# Base font size
+base_font_size: 12
+
+# Base font family
+base_font_family: "sans"
+
+# Logging
+verbose: true
+save_logs: true

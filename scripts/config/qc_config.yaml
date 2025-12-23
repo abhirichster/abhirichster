@@ -1,0 +1,68 @@
+# Quality Control Configuration
+# FastQC and MultiQC parameters for RNA-seq data
+
+# Input Configuration
+# -------------------
+# Directory containing FASTQ files
+input_dir: "data/raw_fastq"
+
+# File pattern to match (e.g., "*.fastq.gz", "*.fq.gz")
+file_pattern: "*.fastq.gz"
+
+# Output Configuration
+# --------------------
+output_dir: "results/qc"
+fastqc_dir: "results/qc/fastqc"
+multiqc_dir: "results/qc/multiqc"
+
+# FastQC Parameters
+# -----------------
+# Number of threads for FastQC
+threads: 8
+
+# Skip specific FastQC modules (optional)
+# Options: per_base_quality, per_sequence_quality, per_base_n_content,
+#          sequence_length_distribution, sequence_duplication_levels,
+#          overrepresented_sequences, adapter_content, kmer_content
+skip_modules: []
+
+# Quality score format (auto-detect by default)
+# Options: sanger, illumina1.3, illumina1.5, illumina1.8, solexa
+quality_format: "auto"
+
+# MultiQC Parameters
+# ------------------
+# MultiQC report title
+report_title: "RNA-seq Quality Control Report"
+
+# Include additional directories in MultiQC report
+# (useful for including alignment QC, quantification stats, etc.)
+additional_dirs: []
+
+# MultiQC configuration options
+multiqc_config:
+  report_comment: "Comprehensive QC report for RNA-seq analysis pipeline"
+  report_header_info:
+    - Contact: "bioinformatics@example.com"
+    - Application: "RNA-seq Analysis"
+  
+  # Module execution order
+  module_order:
+    - fastqc
+    - cutadapt
+    - trimmomatic
+    - star
+    - hisat2
+    - salmon
+    - featureCounts
+  
+  # Sample name cleaning
+  sample_name_cleaning: true
+  
+  # Export plots as static images
+  export_plots: true
+
+# Logging
+# -------
+verbose: true
+save_logs: true

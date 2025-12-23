@@ -1,0 +1,226 @@
+# Functional Enrichment Analysis Configuration
+# Gene Ontology (GO) and KEGG pathway enrichment using clusterProfiler
+
+# Input Configuration
+# -------------------
+# Path to DESeq2 results file (output from differential_expression.R)
+deseq_results_file: "results/deseq2/DE_analysis_results.csv"
+
+# Column names in results file
+gene_id_column: "gene_id"
+log2fc_column: "log2FoldChange"
+padj_column: "padj"
+
+# Output Configuration
+# --------------------
+output_dir: "results/enrichment"
+output_prefix: "enrichment"
+
+# Gene Filtering
+# --------------
+# Significance thresholds for selecting genes
+padj_cutoff: 0.05
+log2fc_cutoff: 1
+
+# Separate enrichment for up and down-regulated genes
+separate_up_down: true
+
+# Use all significant genes (ignore log2FC cutoff)
+use_all_significant: false
+
+# Organism Configuration
+# ----------------------
+# Organism database
+# Options: "org.Hs.eg.db" (human), "org.Mm.eg.db" (mouse),
+#          "org.Rn.eg.db" (rat), "org.Dr.eg.db" (zebrafish),
+#          "org.Dm.eg.db" (fly), "org.Ce.eg.db" (worm),
+#          "org.Sc.sgd.db" (yeast), "org.At.tair.db" (arabidopsis)
+organism_db: "org.Hs.eg.db"
+
+# KEGG organism code (3-4 letter code)
+# Examples: "hsa" (human), "mmu" (mouse), "rno" (rat), "dre" (zebrafish)
+kegg_organism: "hsa"
+
+# Gene ID Type
+# ------------
+# Type of gene identifiers in input file
+# Options: "ENSEMBL", "ENTREZID", "SYMBOL", "REFSEQ", "UNIPROT"
+gene_id_type: "ENSEMBL"
+
+# Convert gene IDs (if needed)
+# Set to true if you need to convert from input type to ENTREZID
+convert_to_entrez: true
+
+# Gene Ontology Enrichment
+# -------------------------
+go_enrichment:
+  # Enable GO enrichment analysis
+  enabled: true
+  
+  # GO ontology levels
+  # Options: "BP" (Biological Process), "MF" (Molecular Function),
+  #          "CC" (Cellular Component), "ALL" (all three)
+  ontology: "BP"
+  
+  # P-value cutoff
+  pvalue_cutoff: 0.05
+  
+  # Q-value (adjusted p-value) cutoff
+  qvalue_cutoff: 0.2
+  
+  # P-value adjustment method
+  # Options: "BH", "bonferroni", "holm", "hochberg", "hommel", "BY", "fdr", "none"
+  pAdjustMethod: "BH"
+  
+  # Minimum gene set size
+  min_gs_size: 10
+  
+  # Maximum gene set size
+  max_gs_size: 500
+  
+  # Readable output (convert IDs to gene symbols)
+  readable: true
+  
+  # Simplify results (remove redundant GO terms)
+  simplify: true
+  simplify_cutoff: 0.7
+
+# KEGG Pathway Enrichment
+# ------------------------
+kegg_enrichment:
+  # Enable KEGG pathway analysis
+  enabled: true
+  
+  # P-value cutoff
+  pvalue_cutoff: 0.05
+  
+  # Q-value cutoff
+  qvalue_cutoff: 0.2
+  
+  # P-value adjustment method
+  pAdjustMethod: "BH"
+  
+  # Minimum gene set size
+  min_gs_size: 10
+  
+  # Maximum gene set size
+  max_gs_size: 500
+  
+  # Use latest KEGG database
+  use_latest: true
+
+# Gene Set Enrichment Analysis (GSEA)
+# ------------------------------------
+gsea:
+  # Enable GSEA (uses all genes ranked by log2FC)
+  enabled: true
+  
+  # Number of permutations
+  n_permutations: 1000
+  
+  # Minimum gene set size
+  min_gs_size: 15
+  
+  # Maximum gene set size
+  max_gs_size: 500
+  
+  # P-value cutoff
+  pvalue_cutoff: 0.05
+  
+  # Gene sets to test
+  # Options: "GO:BP", "GO:MF", "GO:CC", "KEGG", "REACTOME", "HALLMARK"
+  gene_sets:
+    - "GO:BP"
+    - "KEGG"
+
+# Reactome Pathway Analysis
+# --------------------------
+reactome:
+  # Enable Reactome pathway analysis
+  enabled: false
+  
+  # P-value cutoff
+  pvalue_cutoff: 0.05
+  
+  # Q-value cutoff
+  qvalue_cutoff: 0.2
+
+# Disease Ontology Enrichment
+# ----------------------------
+disease:
+  # Enable Disease Ontology enrichment
+  enabled: false
+  
+  # P-value cutoff
+  pvalue_cutoff: 0.05
+  
+  # Q-value cutoff
+  qvalue_cutoff: 0.2
+
+# Background Genes
+# ----------------
+# Use custom background (universe) for enrichment
+use_custom_background: false
+
+# Path to file with background gene list (one gene ID per line)
+background_file: ""
+
+# If not using custom background, use all genes from DESeq2 results
+use_all_tested_genes: true
+
+# Visualization
+# -------------
+visualization:
+  # Generate enrichment plots
+  create_plots: true
+  
+  # Plot types to generate
+  plot_types:
+    - "dotplot"       # Dot plot of top enriched terms
+    - "barplot"       # Bar plot of top enriched terms
+    - "cnetplot"      # Concept network plot
+    - "emapplot"      # Enrichment map plot
+    - "heatplot"      # Heatmap of enriched terms
+  
+  # Number of terms to show in plots
+  show_top_n: 20
+  
+  # Plot dimensions (inches)
+  plot_width: 10
+  plot_height: 8
+  
+  # Plot format
+  # Options: "pdf", "png", "svg"
+  plot_format: "pdf"
+  
+  # Plot resolution (for PNG)
+  dpi: 300
+  
+  # Color palette
+  color_palette: "RdYlBu"
+
+# Output Options
+# --------------
+# Save enrichment results as CSV
+save_csv: true
+
+# Save enrichment results as Excel (multiple sheets)
+save_excel: true
+
+# Save R objects for downstream analysis
+save_rds: true
+
+# Generate HTML report
+generate_html_report: true
+
+# General Options
+# ---------------
+# Random seed for reproducibility
+seed: 42
+
+# Parallel processing
+n_cores: 4
+
+# Logging
+verbose: true
+save_logs: true

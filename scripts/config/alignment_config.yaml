@@ -1,0 +1,159 @@
+# Read Alignment Configuration
+# Supports STAR and HISAT2 aligners
+
+# Input Configuration
+# -------------------
+input_dir: "results/trimmed"
+output_dir: "results/aligned"
+
+# Read type: PE (paired-end) or SE (single-end)
+read_type: "PE"
+
+# File naming pattern
+file_pattern_r1: "_R1_trimmed.fastq.gz"
+file_pattern_r2: "_R2_trimmed.fastq.gz"
+file_pattern_se: "_trimmed.fastq.gz"
+
+# Reference Genome
+# ----------------
+# Path to reference genome FASTA file
+genome_fasta: "reference/genome.fa"
+
+# Path to gene annotation GTF/GFF file
+annotation_gtf: "reference/annotations.gtf"
+
+# Genome index directory (will be created if doesn't exist)
+genome_index_dir: "reference/genome_index"
+
+# Tool Selection
+# --------------
+# Options: "star", "hisat2"
+aligner: "star"
+
+# STAR Parameters
+# ---------------
+star:
+  # Index generation parameters
+  index:
+    sjdbOverhang: 100          # Read length - 1 (adjust based on your data)
+    genomeSAindexNbases: 14    # min(14, log2(GenomeLength)/2 - 1)
+    
+  # Alignment parameters
+  align:
+    # Output format
+    outSAMtype: "BAM SortedByCoordinate"
+    outSAMstrandField: "intronMotif"
+    
+    # BAM sorting
+    limitBAMsortRAM: 30000000000  # 30GB, adjust based on available RAM
+    
+    # Multi-mapping
+    outFilterMultimapNmax: 20
+    outFilterMismatchNmax: 999
+    outFilterMismatchNoverReadLmax: 0.04
+    
+    # Alignment scoring
+    alignIntronMin: 20
+    alignIntronMax: 1000000
+    alignMatesGapMax: 1000000
+    alignSJoverhangMin: 8
+    alignSJDBoverhangMin: 1
+    
+    # Chimeric alignments (for fusion detection)
+    chimSegmentMin: 0           # Set to 15-20 to detect fusions
+    
+    # Quantification mode (for use with RSEM or similar)
+    quantMode: "GeneCounts"     # Options: "GeneCounts", "TranscriptomeSAM", "-"
+    
+    # Two-pass mapping (improves alignment of novel junctions)
+    twopassMode: "Basic"        # Options: "None", "Basic"
+    
+    # Read files command (for compressed files)
+    readFilesCommand: "zcat"    # Use "zcat" for .gz, "bzcat" for .bz2
+    
+  # Number of threads
+  threads: 16
+
+# HISAT2 Parameters
+# -----------------
+hisat2:
+  # Index generation parameters
+  index:
+    # No additional parameters needed, uses defaults
+    
+  # Alignment parameters
+  align:
+    # Splice site and exon information (extracted from GTF)
+    # Will be auto-generated from GTF file
+    known_splicesite_infile: "auto"  # Auto-generate from GTF
+    
+    # Alignment scoring
+    pen_cansplice: 0
+    pen_noncansplice: 12
+    pen_canintronlen: "G,-8,1"
+    pen_noncanintronlen: "G,-8,1"
+    
+    # Multi-mapping
+    max_multimaps: 20           # -k parameter
+    
+    # Sensitivity
+    sensitivity: "sensitive"     # Options: "very-fast", "fast", "sensitive", "very-sensitive"
+    
+    # Stranded library
+    # Options: "F" (forward), "R" (reverse), "" (unstranded)
+    rna_strandness: ""
+    
+    # Novel splice sites
+    novel_splicesite_outfile: true
+    
+    # Summary statistics
+    summary_file: true
+    
+  # Number of threads
+  threads: 16
+
+# Post-alignment Processing
+# --------------------------
+# Sort BAM files (if not already sorted)
+sort_bam: true
+
+# Index BAM files
+index_bam: true
+
+# Calculate alignment statistics
+calc_stats: true
+
+# Remove unmapped reads
+remove_unmapped: false
+
+# Mark duplicates (usually not recommended for RNA-seq)
+mark_duplicates: false
+
+# samtools threads for sorting/indexing
+samtools_threads: 4
+
+# Quality Filtering
+# -----------------
+# Minimum mapping quality (MAPQ) score
+min_mapq: 10
+
+# Remove secondary alignments
+remove_secondary: false
+
+# Remove supplementary alignments
+remove_supplementary: false
+
+# General Options
+# ---------------
+# Create genome index if it doesn't exist
+auto_create_index: true
+
+# Keep temporary files
+keep_temp: false
+
+# Logging
+verbose: true
+save_logs: true
+
+# Run alignment QC after completion
+run_qc_after: true

@@ -2,6 +2,31 @@
 
 This repository provides a comprehensive guide to RNA sequencing (RNA-seq) data analysis steps, from raw sequencing reads to biological insights.
 
+## 🎯 NEW: Automated Analysis Scripts
+
+**We now provide a complete suite of modular, production-ready scripts to automate your RNA-seq analysis!**
+
+📂 **Location**: [`scripts/`](scripts/) directory
+
+✨ **Features**:
+- 7 independent, chainable scripts covering the entire pipeline
+- YAML-based configuration for easy customization
+- Comprehensive error handling and logging
+- Production-ready code with full documentation
+
+🚀 **Quick Start**:
+```bash
+# Run differential expression analysis (Priority Script)
+Rscript scripts/differential_expression.R --config scripts/config/deseq2_config.yaml
+
+# Or run the complete pipeline
+bash run_complete_pipeline.sh
+```
+
+📖 **Full Documentation**: See [scripts/README_SCRIPTS.md](scripts/README_SCRIPTS.md) for detailed usage instructions, examples, and troubleshooting.
+
+---
+
 ## Overview
 
 RNA-seq is a powerful technique for studying transcriptomes, enabling quantification of gene expression, discovery of novel transcripts, and identification of alternative splicing events. This guide covers the complete analysis workflow.

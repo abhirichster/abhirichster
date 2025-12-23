@@ -1,0 +1,114 @@
+# RNA-seq Analysis Pipeline - .gitignore
+
+# Data files (large, should not be in git)
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.sam
+*.cram
+*.bed
+*.bedgraph
+*.wig
+*.bigWig
+*.bw
+
+# Reference files (large)
+*.fa
+*.fasta
+*.fa.gz
+*.fasta.gz
+*.gtf
+*.gtf.gz
+*.gff
+*.gff3
+*.2bit
+
+# Index files
+*.fai
+*.dict
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+*.ht2
+*.ht2l
+
+# Results directories (can be large)
+results/
+data/
+fastqc_results/
+multiqc_report/
+trimmed/
+aligned/
+quantification/
+
+# R specific
+.Rhistory
+.RData
+.Rproj.user
+*.Rproj
+*.rds
+*.RDS
+.Rapp.history
+*.Rout
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+
+# Logs
+*.log
+*.txt.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*~
+.DS_Store
+Thumbs.db
+
+# IDE specific
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.backup
+
+# Compressed files (if generated)
+*.tar
+*.tar.gz
+*.zip
+
+# HTML reports (can be large)
+*.html
+!multiqc_report.html
+
+# Excel files (optional, comment out if needed)
+# *.xlsx
+# *.xls
+
+# Keep configuration and documentation
+!scripts/config/*.yaml
+!*.md
+!*.R
+!*.sh
+!*.py
+
+# Keep example/test data (if small)
+!data/example/*.csv
+!data/test/*.txt
